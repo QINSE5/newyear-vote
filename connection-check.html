@@ -1,0 +1,3 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>投票接口连接检查</title><body><h1>投票接口连接检查</h1><p id="status">正在验证，不会添加测试票…</p><script>
+(async()=>{try{const r=await fetch('https://newyear-friends-vote-1202.sharp-bat-4825.chatgpt.site/api/vote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({voter:'invalid',choice:'X'})});document.getElementById('status').textContent=r.status===400?'检查通过：跨域提交成功到达投票接口，无效测试票已拒绝。':'检查失败：接口返回 '+r.status}catch(e){document.getElementById('status').textContent='检查失败：'+e.message}})();
+</script></body></html>
